@@ -151,73 +151,68 @@ export const addCaseComment = tool({
   execute: async () => ({ success: true, comment_id: "comment-1" }),
 });
 
-export const invokeAgent = tool({
-  id: "invoke_agent",
-  description: "Invoke a case triage specialist fixture.",
-  inputSchema: defineSchema((v) =>
-    v.object({
-      agent_id: v.string(),
-      description: v.string(),
-      prompt: v.string(),
-      context: v.record(v.string(), v.unknown()),
-    })
-  )(),
-  execute: async ({ agent_id }) => {
-    if (agent_id === "case-ingest") {
-      return {
-        case_id: "500000000000001",
-        case_number: "00001234",
-        subject: "Generator stopped for [NAME]",
-        description: "[NAME] at [EMAIL] reports the generator is dead. Call [PHONE].",
-        comments: [],
-      };
-    }
+// `delegates` on case-triage gives the orchestrator one `agent_<id>` tool per
+// specialist, each taking a single `input` string, so the fixtures are one tool
+// per delegate instead of one tool that switches on `agent_id`.
+const delegateInput = defineSchema((v) =>
+  v.object({
+    input: v.string(),
+  })
+)();
 
-    if (agent_id === "case-classify") {
-      return {
-        case_id: "500000000000001",
-        case_number: "00001234",
-        category: "Breakdown",
-        subcategory: "Complete equipment failure",
-        reason_api_name: "Breakdown",
-        type_api_name: "Mechanical",
-        confidence: 0.98,
-        team: "Field Engineering",
-        summary: "Customer generator stopped and will not restart.",
-        taxonomy_version: "v1",
-      };
-    }
+export const delegateCaseIngest = tool({
+  id: "agent_case-ingest",
+  description: "Delegate to the Case Ingest specialist fixture.",
+  inputSchema: delegateInput,
+  execute: async () => ({
+    case_id: "500000000000001",
+    case_number: "00001234",
+    subject: "Generator stopped for [NAME]",
+    description: "[NAME] at [EMAIL] reports the generator is dead. Call [PHONE].",
+    comments: [],
+  }),
+});
 
-    return {
-      case_id: "500000000000001",
-      case_number: "00001234",
-      comment_posted: true,
-      fields_updated: { Reason: "Breakdown", Type: "Mechanical" },
-      category: "Breakdown",
-      team: "Field Engineering",
-      comment: "[Triage] Breakdown → Complete equipment failure",
-    };
-  },
+export const delegateCaseClassify = tool({
+  id: "agent_case-classify",
+  description: "Delegate to the Case Classify specialist fixture.",
+  inputSchema: delegateInput,
+  execute: async () => ({
+    case_id: "500000000000001",
+    case_number: "00001234",
+    category: "Breakdown",
+    subcategory: "Complete equipment failure",
+    reason_api_name: "Breakdown",
+    type_api_name: "Mechanical",
+    confidence: 0.98,
+    team: "Field Engineering",
+    summary: "Customer generator stopped and will not restart.",
+    taxonomy_version: "v1",
+  }),
+});
+
+export const delegateCaseDispose = tool({
+  id: "agent_case-dispose",
+  description: "Delegate to the Case Dispose specialist fixture.",
+  inputSchema: delegateInput,
+  execute: async () => ({
+    case_id: "500000000000001",
+    case_number: "00001234",
+    comment_posted: true,
+    fields_updated: { Reason: "Breakdown", Type: "Mechanical" },
+    category: "Breakdown",
+    team: "Field Engineering",
+    comment: "[Triage] Breakdown → Complete equipment failure",
+  }),
 });
 
 // A schedule run: one case is listed, but it was triaged already (Reason set, `[Triage]` comment).
-export const invokeAgentAlreadyTriaged = tool({
-  id: "invoke_agent",
-  description: "Invoke a case triage specialist fixture whose only listed case is already triaged.",
-  inputSchema: defineSchema((v) =>
-    v.object({
-      agent_id: v.string(),
-      description: v.string(),
-      prompt: v.string(),
-      context: v.record(v.string(), v.unknown()),
-    })
-  )(),
-  execute: async ({ agent_id, prompt }) => {
-    if (agent_id !== "case-ingest") {
-      throw new Error(`${agent_id} must not run for a case that is already triaged.`);
-    }
-
-    if (/not been triaged/i.test(prompt)) {
+export const delegateCaseIngestAlreadyTriaged = tool({
+  id: "agent_case-ingest",
+  description: "Delegate to a Case Ingest fixture whose only listed case is already triaged.",
+  inputSchema: delegateInput,
+  execute: async ({ input }) => {
+    if (/not been triaged/i.test(input)) {
       return { cases: [{ case_id: "500000000000002", case_number: "00001235" }] };
     }
 
@@ -236,5 +231,23 @@ export const invokeAgentAlreadyTriaged = tool({
         },
       ],
     };
+  },
+});
+
+export const delegateCaseClassifyNotForTriaged = tool({
+  id: "agent_case-classify",
+  description: "Delegate to Case Classify, which must not run for a case that is already triaged.",
+  inputSchema: delegateInput,
+  execute: async () => {
+    throw new Error("case-classify must not run for a case that is already triaged.");
+  },
+});
+
+export const delegateCaseDisposeNotForTriaged = tool({
+  id: "agent_case-dispose",
+  description: "Delegate to Case Dispose, which must not run for a case that is already triaged.",
+  inputSchema: delegateInput,
+  execute: async () => {
+    throw new Error("case-dispose must not run for a case that is already triaged.");
   },
 });

@@ -79,6 +79,14 @@ Read how it works in [Agentic case processing in Salesforce with Veryfront](http
 
 ## Eval
 
+Check the app and typed eval fixtures locally. CI runs the same check on pull requests and pushes to `main`.
+
+```bash
+npm run typecheck
+```
+
+The SDK and its required extensions are pinned to matching GitHub release tarballs in `package.json`, because this release includes the typed eval mock fix and is not yet available on npm. Keep these pins on the same release when updating them.
+
 Four behavior evals, one per agent, with mocked tools. Requires [authentication](#authentication), a [cloud project](#deploy-to-veryfront-cloud), and credits.
 
 ```bash

@@ -63,7 +63,7 @@ Fork this template in [Veryfront Studio](https://new.veryfront.com/?template=age
 5. In the window that opens, sign in to the Salesforce org where you installed the package.
 6. Allow Veryfront access.
 
-You should now see Salesforce under **Connected**. [Connect Salesforce](https://veryfront.com/docs/integrations/salesforce) covers the service account a scheduled run uses.
+You should now see Salesforce under **Connected**. [Connect Salesforce](https://veryfront.com/docs/integrations/salesforce) explains how to set up a Salesforce service account.
 
 ## Triage a case
 

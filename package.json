@@ -22,17 +22,17 @@
     "react-dom": "19.2.4",
     "react-markdown": "9.1.0",
     "remark-gfm": "4.0.1",
-    "veryfront": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-0.1.1293-rc.28571.tgz"
+    "veryfront": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-0.1.1298.tgz"
   },
   "devDependencies": {
     "typescript": "5.9.3"
   },
   "overrides": {
-    "@veryfront/ext-bundler-esbuild": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-bundler-esbuild-0.1.1293-rc.28571.tgz",
-    "@veryfront/ext-css-tailwind": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-css-tailwind-0.1.1293-rc.28571.tgz",
-    "@veryfront/ext-dev-ui-react": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-dev-ui-react-0.1.1293-rc.28571.tgz",
-    "@veryfront/ext-node-websocket-ws": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-node-websocket-ws-0.1.1293-rc.28571.tgz",
-    "@veryfront/ext-parser-babel": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-parser-babel-0.1.1293-rc.28571.tgz",
-    "@veryfront/ext-yaml": "https://github.com/veryfront/veryfront/releases/download/v0.1.1293-rc.28571/veryfront-ext-yaml-0.1.1293-rc.28571.tgz"
+    "@veryfront/ext-bundler-esbuild": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-bundler-esbuild-0.1.1298.tgz",
+    "@veryfront/ext-css-tailwind": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-css-tailwind-0.1.1298.tgz",
+    "@veryfront/ext-dev-ui-react": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-dev-ui-react-0.1.1298.tgz",
+    "@veryfront/ext-node-websocket-ws": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-node-websocket-ws-0.1.1298.tgz",
+    "@veryfront/ext-parser-babel": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-parser-babel-0.1.1298.tgz",
+    "@veryfront/ext-yaml": "https://github.com/veryfront/veryfront/releases/download/v0.1.1298/veryfront-ext-yaml-0.1.1298.tgz"
   }
 }
